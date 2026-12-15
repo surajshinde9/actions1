@@ -1,5 +1,5 @@
 name: validate Workflow
-on: push
+on: workflow_dispatch
 jobs:
     validate-job:
         runs-on: Ubuntu-latest

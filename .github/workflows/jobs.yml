@@ -1,0 +1,41 @@
+
+name: jobs test
+
+on: workflow_dispatch
+
+jobs:
+    validate-html:
+        runs-on: Ubuntu-latest
+        steps:
+            - name: Validate Github Action
+              uses: actions/checkout@v3
+
+            - name: validate html file
+              run: test -f index.html
+
+    
+              
+    validate-script:
+        runs-on: Ubuntu-latest
+        steps:
+            - name: Validate Github Action
+              uses: actions/checkout@v3
+
+            - name: validate code file
+              run: node  --check main.js
+
+
+
+    validate-code:
+       # needs: ["validate-html", "validate-script"]
+        runs-on: Ubuntu-latest
+        steps:
+            - name: Validate Github Action
+              uses: actions/checkout@v3
+
+
+            - name: validate js file
+              run: test -f main.js
+
+            - name: validate html code file
+              run: npx  htmlhint index.html
