@@ -27,7 +27,7 @@ jobs:
 
 
     validate-code:
-       # needs: ["validate-html", "validate-script"]
+        needs: ["validate-html", "validate-script"]
         runs-on: Ubuntu-latest
         steps:
             - name: Validate Github Action
